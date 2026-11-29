@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: critithink-ai
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: HOST
+        value: 0.0.0.0
+      - key: DASHSCOPE_API_KEY
+        sync: false
+      - key: DASHSCOPE_WORKSPACE_ID
+        sync: false
+    disk:
+      name: critithink-data
+      mountPath: /opt/render/project/src/backend/data
+      sizeGB: 1
