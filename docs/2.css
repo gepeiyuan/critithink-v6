@@ -1,0 +1,441 @@
+/* 第二页（同理心）专用样式 */
+
+.empathy-content {
+    display: flex;
+    gap: 30px;
+    padding: 20px 0;
+    align-items: stretch; /* 让左右两侧等高布局 */
+}
+
+.empathy-panel {
+    flex: 1;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    /* 自适应高度：在不同终端保持合理占比与最小高度 */
+    min-height: clamp(420px, 60vh, 900px);
+    max-height: calc(100vh - 300px);
+    overflow-y: auto;
+}
+
+.empathy-header {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.empathy-header .panel-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.empathy-header .panel-subtitle {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.empathy-form {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.form-section {
+    background: #f8f9fa;
+    border-radius: 15px;
+    padding: 25px;
+    border-left: 4px solid #6B76FF;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #6B76FF;
+    border-radius: 50%;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input {
+    padding: 12px 16px;
+    border: 2px solid #e1e5e9;
+    border-radius: 10px;
+    font-size: 14px;
+    background: white;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #6B76FF;
+    box-shadow: 0 0 0 3px rgba(0, 108, 213, 0.1);
+}
+
+.form-group input::placeholder {
+    color: #999;
+}
+
+/* 底部操作区域 */
+.bottom-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #e1e5e9;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    z-index: 100;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.btn-secondary {
+    padding: 12px 24px;
+    background: #f5f5f5;
+    color: #666;
+    border: 2px solid #e1e5e9;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #e9ecef;
+    border-color: #ced4da;
+    color: #495057;
+}
+
+.btn-primary {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #6B76FF 0%, #6B76FF 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none; /* 链接不显示下划线 */
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #6B76FF 0%, #6B76FF 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(107, 118, 255, 0.35);
+}
+
+/* 点击态增加阴影并取消上移效果，呈现按压反馈 */
+.btn-primary:active {
+    box-shadow: 0 8px 22px rgba(107, 118, 255, 0.45);
+    transform: translateY(0);
+}
+
+/* 按钮加载态与指示器（快捷按钮与发送按钮通用） */
+.quick-btn.is-loading,
+.send-btn.is-loading,
+.btn-primary.is-loading,
+.btn-secondary.is-loading,
+.btn-prompt.is-loading,
+.btn-copy.is-loading {
+    opacity: 0.85;
+    pointer-events: none;
+    position: relative;
+}
+
+.quick-btn.is-loading::after,
+.send-btn.is-loading::after,
+.btn-primary.is-loading::after,
+.btn-secondary.is-loading::after,
+.btn-prompt.is-loading::after,
+.btn-copy.is-loading::after {
+    content: '';
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(0,0,0,0.12);
+    border-top-color: #6B76FF;
+    border-radius: 50%;
+    transform: translateY(-50%);
+    animation: btnSpin 0.8s linear infinite;
+}
+
+@keyframes btnSpin {
+    to { transform: translateY(-50%) rotate(360deg); }
+}
+
+.prompt-section {
+    flex: 1;
+    max-width: 600px;
+}
+
+.btn-prompt {
+    padding: 8px 16px;
+    background: #6B76FF;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-copy {
+    padding: 8px 16px;
+    background: #6c757d; /* 灰色 */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+}
+
+.btn-prompt:hover {
+    background: #6B76FF;
+    box-shadow: 0 6px 18px rgba(107, 118, 255, 0.4);
+    transform: translateY(-1px);
+}
+
+.btn-copy:hover {
+    background: #5c636a; /* 略深灰 */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.prompt-display {
+    margin-top: 10px;
+    padding: 15px;
+    background: #f8f9fa;
+    border: 1px solid #e1e5e9;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #495057;
+    min-height: 60px;
+}
+
+/* 聊天面板调整 */
+.empathy-content .chat-panel {
+    /* 宽度在不同屏幕间自适应 */
+    width: clamp(340px, 32vw, 520px);
+    flex-shrink: 0;
+    /* 固定高度，消息区内部滚动 */
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 聊天消息区自适应填满剩余空间 */
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+}
+
+/* 快捷操作在窄屏下自动换行 */
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+}
+
+/* 为本页整体增加底部空间，避免固定底部覆盖内容 */
+/* 进度步骤标签样式：将“同理心”设为紫色加粗，“涌现”为黑色不加粗 */
+.progress-step[data-step="empathy"] .step-label {
+    color: #6B76FF;
+    font-weight: 700;
+}
+
+.progress-step[data-step="emerge"] .step-label {
+    color: #000;
+    font-weight: 400;
+}
+.app-container {
+    padding-bottom: 120px; /* 留出底部操作区域的空间 */
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .empathy-content {
+        flex-direction: column;
+    }
+    
+    .empathy-panel {
+        width: 100%;
+        max-height: none; /* 窄屏下取消最高高度限制，更好适配内容 */
+    }
+
+    .empathy-content .chat-panel {
+        width: 100%;
+        height: 600px;
+        max-height: none; /* 窄屏下按设定高度展示 */
+    }
+    
+    .bottom-actions {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+    }
+    
+    .action-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .prompt-section {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    .empathy-panel {
+        padding: 20px;
+        margin-bottom: 200px; /* 为底部操作区域留出空间 */
+    }
+    
+    .bottom-actions {
+        position: relative;
+        margin-top: 20px;
+    }
+    
+    /* 移动端下聊天面板同样预留底部空间 */
+    .empathy-content .chat-panel {
+        margin-bottom: 120px;
+    }
+}
+
+/* 进度条样式调整 */
+.progress-step.completed .step-circle {
+    background: #6B76FF;
+    border-color: #6B76FF;
+}
+
+.progress-step.completed .step-circle::after {
+    content: '✓';
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.progress-step.completed .step-label {
+    color: #6B76FF;
+    font-weight: 500;
+}
+
+/* 滚动条样式 */
+.empathy-panel::-webkit-scrollbar {
+    width: 6px;
+}
+
+.empathy-panel::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.empathy-panel::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.empathy-panel::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* 动画效果 */
+.form-section {
+    animation: slideInUp 0.6s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-section:nth-child(1) { animation-delay: 0.1s; }
+.form-section:nth-child(2) { animation-delay: 0.2s; }
+.form-section:nth-child(3) { animation-delay: 0.3s; }
+.form-section:nth-child(4) { animation-delay: 0.4s; }
+.form-section:nth-child(5) { animation-delay: 0.5s; }
+.form-section:nth-child(6) { animation-delay: 0.6s; }
+
+/* 聊天面板标题颜色（将 h3 文本设为品牌紫色） */
+.chat-header h3 {
+    color: #6B76FF;
+}
+/* 聊天头部背景改为淡紫色 */
+.chat-header {
+    background: #F0E9FF;
+    color: #6B76FF; /* 文本统一使用紫色 */
+}
+
+/* 发送图标大小与统一样式 */
+.send-icon {
+    width: 30px;
+    height: 30px;
+}

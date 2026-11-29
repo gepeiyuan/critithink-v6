@@ -1,0 +1,549 @@
+/* 5.css — 评分与建议页面样式
+   设计风格参考 design/5.html，适配 frontend/5.html 的结构与类名。
+   主题色：#6B76FF，强调色：#FF7A59，灰阶与分割线参考 4.css/设计稿。 */
+
+:root {
+  --brand: #6B76FF;
+  --accent: #FF7A59;
+  --text: #1F2937;
+  --muted: #6B7280;
+  --bg: #F6F7FB;
+  --panel: #FFFFFF;
+  --line: #EBEFF3;
+  --shadow: 0 6px 24px rgba(17, 24, 39, 0.08);
+  --radius: 14px;
+  --page-x: 24px; /* 页面左右统一内边距 */
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: #FFFFFF; /* 页面背景改为纯白 */
+}
+
+/* 顶部导航与步骤条 */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand .logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--brand);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.7);
+}
+
+.brand .title {
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.2px;
+}
+
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.steps .step {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: #FAFBFF;
+}
+
+.steps .step.current {
+  color: var(--brand);
+  border-color: rgba(107,118,255,0.35);
+  background: rgba(107,118,255,0.06);
+}
+
+.steps .sep {
+  width: 28px;
+  height: 1px;
+  background: var(--line);
+}
+
+/* 页面整体布局 */
+.app-main { padding-left: var(--page-x); padding-right: var(--page-x); }
+.progress-container { padding-left: var(--page-x); padding-right: var(--page-x); }
+.footer { padding-left: var(--page-x); padding-right: var(--page-x); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 14px;
+  align-items: stretch; /* 保证同一行内的面板等高 */
+}
+
+/* 响应式：窄屏时堆叠为单列 */
+@media (max-width: 1024px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  height: 100%; /* 使面板填满所在网格行高度，实现等高 */
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* 缩小面板内各块之间的垂直间距 */
+}
+
+/* 标题与内容区占位，避免面板塌陷并支持底部按钮固定位置 */
+.section-title { padding: 14px 16px; border-bottom: 1px solid var(--line); font-weight: 600; margin: 0; }
+.panel > .field,
+.panel > .score-controls,
+.panel > .actions { padding: 16px; }
+.panel > .actions { margin-top: auto; }
+
+.panel .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.panel .panel-title {
+  font-weight: 600;
+}
+
+.panel .panel-body {
+  padding: 16px;
+}
+
+/* 表单与评分控件 */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.field label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.field input[type="text"], .field textarea, .field select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #FCFDFF;
+  outline: none;
+}
+
+.field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.score-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #FBFCFF;
+}
+
+.control .label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* 操作按钮 */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* 居中这五个按钮 */
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: #FFF;
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  text-decoration: none; /* 去掉链接下划线 */
+  display: inline-block; /* 统一按钮行为，避免内联元素差异 */
+  font-size: 14px; /* 统一字体大小 */
+  line-height: 1.2;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* 指定生成按钮文本为单行显示 */
+#btnGenerate { white-space: nowrap; }
+
+/* 将“AI建议”按钮设为紫色底，并在悬浮时出现阴影 */
+#btnSuggest {
+  background: var(--brand);
+  color: #FFF;
+  border-color: var(--brand);
+}
+#btnSuggest:hover {
+  box-shadow: 0 8px 20px rgba(107, 118, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+/* 面板中的五个操作按钮：悬浮或点击变为紫色并出现阴影 */
+.panel .actions .btn:hover,
+.panel .actions .btn:active,
+.panel .actions .btn:focus {
+  background: var(--brand);
+  color: #FFF;
+  border-color: var(--brand);
+  box-shadow: 0 8px 20px rgba(107, 118, 255, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn.primary {
+  background: var(--brand);
+  color: #FFF;
+  border-color: rgba(107,118,255,0.5);
+  box-shadow: 0 8px 20px rgba(107,118,255,0.35);
+}
+
+.btn.accent {
+  background: var(--accent);
+  color: #FFF;
+  border-color: rgba(255,122,89,0.5);
+  box-shadow: 0 8px 18px rgba(255,122,89,0.35);
+}
+
+.btn:hover {
+  transform: translateY(-0.5px);
+  box-shadow: 0 8px 18px rgba(17, 24, 39, 0.12); /* 悬浮阴影 */
+}
+
+/* 悬浮时的主色按钮更强阴影 */
+.btn.primary:hover {
+  box-shadow: 0 10px 22px rgba(107, 118, 255, 0.45);
+}
+
+/* AI 建议与输出区域 */
+.suggestions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.suggestion-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  background: #FAFBFF;
+}
+
+.output-box {
+  border: 1px dashed rgba(31,41,55,0.15);
+  border-radius: 12px;
+  background: #FFFFFF;
+  padding: 12px;
+}
+
+.output-box pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+}
+
+/* 图片库与预览 */
+.images-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.image-card {
+  position: relative;
+  background: #FFF;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.image-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+  transition: box-shadow 0.15s ease, transform 0.08s ease;
+}
+
+/* 悬浮与选中淡紫色高亮（不遮挡信息框） */
+.image-card.selectable { cursor: pointer; }
+.image-card:hover img {
+  box-shadow: 0 0 0 9999px rgba(107,118,255,0.08) inset, 0 2px 10px rgba(107,118,255,0.15);
+  transform: translateY(-0.5px);
+}
+.image-card.selected img {
+  box-shadow: 0 0 0 9999px rgba(107,118,255,0.12) inset, 0 2px 12px rgba(107,118,255,0.20);
+}
+
+.image-card .meta {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px;
+  background: rgba(255,255,255,0.85);
+  border-radius: 10px;
+  backdrop-filter: saturate(180%) blur(8px);
+}
+
+.image-card .score {
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.image-card .ops {
+  display: flex;
+  gap: 6px;
+}
+
+.image-card .ops .mini-btn {
+  padding: 4px 8px;
+  font-size: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #FFF;
+  cursor: pointer;
+}
+
+/* 页脚与底部操作区 */
+.footer {
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* 页脚按钮居中，仅影响页脚区域，不影响上方面板内的 .actions */
+.footer .actions {
+  justify-content: center;
+}
+
+.footer .tips {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* 响应式 */
+@media (max-width: 1200px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .images-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .images-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .app-header { flex-direction: column; gap: 10px; }
+  .steps { flex-wrap: wrap; }
+  .images-grid { grid-template-columns: 1fr; }
+}
+
+/* —— 装饰增强：绝对定位与动效（不改DOM结构） —— */
+/* 轻点阵纹理背景 */
+body::before {
+  content: none; /* 关闭淡紫色纹理装饰 */
+}
+
+/* 主区域彩色光斑与层次 */
+.app-main { position: relative; z-index: 1; }
+.app-main::before,
+.app-main::after {
+  content: none; /* 移除淡紫/橙色光斑装饰 */
+}
+
+/* 面板渐变边框感与角标 */
+.panel { position: relative; overflow: hidden; }
+.panel::before {
+  content: "";
+  position: absolute; inset: 0; border-radius: var(--radius);
+  padding: 1px; /* 伪边框 */
+  background: linear-gradient(135deg, rgba(107,118,255,0.28), rgba(255,122,89,0.22));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  pointer-events: none;
+}
+.panel::after {
+  content: "";
+  position: absolute; width: 84px; height: 84px; right: -24px; top: -24px;
+  border-radius: 18px; transform: rotate(24deg);
+  background: linear-gradient(135deg, rgba(107,118,255,0.12), rgba(255,122,89,0.12));
+  pointer-events: none;
+}
+
+/* 标题左侧装饰条 */
+.section-title { position: relative; padding-left: 14px; }
+.section-title::before {
+  content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  width: 6px; height: 16px; border-radius: 6px; background: var(--brand);
+  box-shadow: 0 6px 16px rgba(107,118,255,0.35);
+}
+
+/* 步骤连接与高亮脉冲 */
+.steps span { position: relative; }
+.steps span::before {
+  content: ""; position: absolute; left: -6px; top: 50%; transform: translateY(-50%);
+  width: 6px; height: 6px; border-radius: 50%; background: rgba(31,41,55,0.12);
+}
+.steps .active { position: relative; }
+.steps .active::after {
+  content: ""; position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%);
+  width: 36px; height: 4px; border-radius: 4px;
+  background: linear-gradient(90deg, rgba(107,118,255,0.6), rgba(255,122,89,0.6));
+}
+.steps .active.pulse { animation: pulseGlow 1.2s ease-in-out 3; }
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(107,118,255,0.0); }
+  50% { box-shadow: 0 0 0 10px rgba(107,118,255,0.15); }
+}
+
+/* 滑块控件卡片的提升与选中态 */
+.control { transition: box-shadow 200ms ease, transform 200ms ease; }
+.control:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+
+/* 操作按钮加载态与旋转指示（兼容两套类名） */
+.btn-primary.is-loading, .btn-secondary.is-loading,
+.btn.primary.is-loading, .btn.accent.is-loading {
+  position: relative; pointer-events: none; opacity: 0.92;
+}
+.btn-primary.is-loading::after, .btn-secondary.is-loading::after,
+.btn.primary.is-loading::after, .btn.accent.is-loading::after {
+  content: ""; position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.7);
+  border-top-color: rgba(255,255,255,0.2); animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: translateY(-50%) rotate(360deg); } }
+
+/* 建议与图片区的装饰与闪烁 */
+.suggestion-box {
+  position: relative;
+  padding: 12px;
+  border: 1px dashed rgba(31,41,55,0.15);
+  border-radius: 12px;
+  background: #FFFFFF;
+  min-height: 180px; /* 增加高度，避免内容被裁剪 */
+  white-space: pre-wrap; /* 文本自动换行显示 */
+  word-break: break-word;
+  overflow: auto; /* 内容过长时可滚动查看 */
+}
+.suggestion-box::before {
+  content: "建议"; position: absolute; right: 12px; top: 12px;
+  font-size: 12px; padding: 4px 8px; color: #fff; border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+}
+.suggestion-box.flash { animation: flashBorder 900ms ease; }
+.images-grid.flash { animation: flashBorder 900ms ease; }
+@keyframes flashBorder {
+  0% { box-shadow: 0 0 0 0 rgba(107,118,255,0.0); }
+  40% { box-shadow: 0 0 0 8px rgba(107,118,255,0.12); }
+  100% { box-shadow: 0 0 0 0 rgba(107,118,255,0.0); }
+}
+
+/* 图片卡片装饰与选中高亮（适配 image-info） */
+.image-card { position: relative; overflow: hidden; }
+
+/* —— 进度指示器（时间轴）状态与样式修正 —— */
+.progress-container .progress-step {
+  background: #fff; /* div 背景保持白色 */
+}
+.progress-step[data-step="emerge"] .step-label {
+  color: #000; /* 涌现为黑色 */
+  font-weight: 300; /* 细体 */
+}
+.progress-step[data-step="elaborate"] .step-label {
+  color: #6B76FF; /* 紫色 */
+  font-weight: 700; /* 粗体 */
+}
+.image-card.selected { outline: 2px solid rgba(107,118,255,0.6); outline-offset: -2px; }
+.image-info {
+  position: static;
+  margin-top: 8px;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 8px; border: 1px solid var(--line); border-radius: 10px;
+  background: #fff;
+}
+
+/* 图片打分时间轴（质量/创意/原创） */
+.score-timeline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.score-item { display: flex; align-items: center; gap: 6px; }
+.score-label { font-size: 12px; color: var(--text); }
+.score-bar { display: flex; align-items: center; gap: 4px; }
+.score-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(31,41,55,0.18); border: 1px solid var(--line); cursor: pointer; transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.score-dot.active { background: var(--brand); box-shadow: 0 0 0 2px rgba(107,118,255,0.2); }
+.score-dot:hover { transform: translateY(-0.5px); }
+.score-avg { font-weight: 700; color: var(--brand); font-size: 13px; }
+
+/* 平均分排行榜卡片 */
+.scores-summary { margin-top: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.scores-summary::before { content: '平均分排行榜'; display: block; font-weight: 600; color: var(--text-strong); margin-bottom: 8px; }
+.scores-list { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.scores-item { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; background: var(--panel); }
+.scores-rank { width: 22px; height: 22px; border-radius: 6px; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+.scores-thumb { width: 36px; height: 36px; border-radius: 6px; object-fit: cover; border: 1px solid var(--line); }
+.scores-title { flex: 1; font-size: 12px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.scores-value { font-weight: 700; color: var(--brand); }
+
+/* 排行榜操作按钮 */
+.scores-actions { margin-top: 10px; display: flex; gap: 8px; justify-content: center; }
+.scores-actions .btn { padding: 6px 10px; }
+.scores-actions .btn { transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease, border-color 0.15s ease, color 0.15s ease; }
+.scores-actions .btn:hover,
+.scores-actions .btn:focus { background: var(--brand); border-color: var(--brand); color: #fff; box-shadow: 0 6px 14px rgba(107,118,255,0.25); }
+.scores-actions .btn:active { background: #5a63e0; border-color: #5a63e0; color: #fff; transform: translateY(1px); }
+
+/* 统一聊天面板固定高度与内部滚动（若本页引入 chat-panel） */
+.chat-panel { height: 600px; display: flex; flex-direction: column; overflow: hidden; }
+.chat-messages { flex: 1; overflow-y: auto; }

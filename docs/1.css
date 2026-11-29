@@ -1,0 +1,653 @@
+/* 全局样式 */
+
+.vector-icon {
+  	width: 100%;
+  	height: 1px;
+  	position: relative;
+  	max-width: 100%;
+  	overflow: hidden;
+  	max-height: 100%;
+}
+
+.vector-icon {
+  	width: 100%;
+  	height: 1px;
+  	position: relative;
+  	max-width: 100%;
+  	overflow: hidden;
+  	max-height: 100%;
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #ffffff;
+    color: #333;
+}
+
+.app-container {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    background: white;
+    box-shadow: none; /* 去除阴影 */
+    border-radius: 0; /* 去除圆角框 */
+    overflow: auto; /* 允许内容滚动，避免底部被裁剪 */
+    -webkit-overflow-scrolling: touch;
+}
+
+/* 顶部导航栏 */
+.header {
+    width: 100%;
+    height: 60px;
+    padding: 13px 43px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: white;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 25.17px;
+    height: 28.90px;
+    background: #6B76FF;
+    border-radius: 3px;
+}
+
+.logo-icon-2 {
+    width: 28.53px;
+    height: 29.72px;
+    background: #6B76FF;
+    border-radius: 3px;
+}
+
+.logo-icon-3 {
+    width: 57.06px;
+    height: 29.72px;
+    background: #FFFFFF;
+    border-radius: 3px;
+}
+
+.logo-text {
+    color: black;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 25px;
+}
+
+.user-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.notification-icon {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid #1B2128;
+    border-radius: 2px;
+}
+
+.settings-icon {
+    width: 19.48px;
+    height: 21.02px;
+    background: #1B2128;
+}
+
+.user-avatar {
+    width: 39px;
+    height: 39px;
+    border-radius: 50%;
+}
+
+.user-name {
+    color: black;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+.dropdown-arrow {
+    width: 12px;
+    height: 7px;
+    background: #1B2128;
+    clip-path: polygon(50% 100%, 0 0, 100% 0);
+}
+
+/* 进度指示器 */
+.progress-container {
+    width: 100%;
+    height: 45px;
+    padding: 0 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    position: relative;
+}
+
+.progress-container::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 35px;
+    right: 35px;
+    height: 2px;
+    background: #e0e0e0;
+    transform: translateY(-50%);
+    z-index: 1;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 2;
+    background: white;
+    padding: 0 10px;
+}
+
+.step-circle {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #909090;
+    position: relative;
+}
+
+.step-circle.active {
+    background: #6B76FF;
+    width: 19px;
+    height: 19px;
+    border: 2px solid #6B76FF;
+    background: white;
+}
+
+.step-circle.active::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 9px;
+    height: 9px;
+    background: #6B76FF;
+    border-radius: 50%;
+}
+
+.step-label {
+    font-size: 14px;
+    font-weight: 200;
+    color: black;
+}
+
+.progress-step.active .step-label {
+    color: #6B76FF;
+    font-weight: 500;
+}
+
+/* 主要内容区域 */
+.main-content {
+    display: flex;
+    gap: 28px;
+    padding: 24px 32px;
+    align-items: stretch; /* 三栏等高布局，减少截断 */
+    min-height: calc(100vh - 160px);
+    height: auto; /* 内容自适应高度 */
+    flex-wrap: wrap; /* 自适应换行，保持行间距 */
+}
+
+/* 左侧步骤面板 */
+.steps-panel {
+    width: 476px;
+    /* 高度自适应并在视口内可滚动 */
+    min-height: 500px;
+    max-height: calc(100vh - 160px);
+    border-radius: 15px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.panel-title {
+    color: #281D1B;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 30px;
+}
+
+.steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.step-item {
+    position: relative;
+    padding-left: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-height: 60px;
+    display: flex;
+    align-items: flex-start;
+    padding: 12px 15px 12px 50px; /* 统一上下左右内边距，确保对齐 */
+}
+
+.step-item.active {
+    background: #FAFCFF;
+    border-radius: 6px;
+    padding: 12px 15px 12px 50px; /* 与非激活项保持一致的内边距 */
+    /* 移除左右负边距，避免宽度不一致导致视觉不对齐 */
+    min-height: 60px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.step-indicator {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%); /* 垂直居中指示器，保证与文本垂直对齐 */
+    width: 17px;
+    height: 27px;
+    background-image: url('assets/发送.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    flex-shrink: 0;
+}
+
+.step-title {
+    color: #6B76FF;
+    font-size: 15px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.step-content {
+    flex: 1;
+    padding-top: 0;
+}
+
+.step-description {
+    color: black;
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 20px;
+    margin: 0;
+}
+
+/* 中间输入表单 */
+.input-panel {
+    width: 380px;
+    /* 提升整体高度，取消内部滚动 */
+    min-height: 720px;
+    background: #FAFCFF;
+    border-radius: 15px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    padding: 24px;
+}
+
+/* 自适应：在较小屏幕下，面板纵向排列并保持间距 */
+@media (max-width: 1200px) {
+    .steps-panel,
+    .input-panel,
+    .chat-panel {
+        width: 100%;
+    }
+}
+
+.product-form {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group label {
+    color: #6B76FF;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.form-group input {
+    height: 36px;
+    background: white;
+    border-radius: 6px;
+    border: 1px solid #6B76FF;
+    padding: 6px 14px;
+    font-size: 14px;
+}
+
+.form-group input::placeholder {
+    color: rgba(191, 191, 191, 0.97);
+    font-size: 12px;
+}
+
+.form-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-secondary {
+    width: 95px;
+    height: 44px;
+    background: #909090;
+    border-radius: 12px;
+    border: none;
+    color: white;
+    font-size: 20px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    width: 97px;
+    height: 44px;
+    background: #6B76FF;
+    border-radius: 12px;
+    border: none;
+    color: white;
+    font-size: 20px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background: #707070;
+}
+
+.btn-primary:hover {
+    background: #6B76FF;
+}
+
+/* 右侧AI聊天面板 */
+.chat-panel {
+    width: 507px;
+    /* 固定高度，消息区内部滚动 */
+    height: 600px;
+    border-radius: 15px;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.chat-header {
+    height: 44px;
+    background: #EDE7F6;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.chat-header h3 {
+    color: #1B2821;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.chat-controls {
+    position: absolute;
+    right: 15px;
+}
+
+.minimize-btn {
+    width: 15px;
+    height: 6px;
+    background: black;
+    border: none;
+    cursor: pointer;
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.message {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.user-message {
+    flex-direction: row; /* 头像在右侧，内容在左侧 */
+    justify-content: flex-end; /* 整体靠右，左侧留白与机器人消息右侧留白一致 */
+}
+
+.message-avatar {
+    flex-shrink: 0;
+}
+
+.bot-avatar {
+    width: 26px;
+    height: 26px;
+    background-color: transparent;
+    background-image: url('assets/CT.svg');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 50%;
+    border: none;
+    position: relative;
+}
+
+.bot-avatar::after {
+    content: none;
+}
+
+.user-avatar-small {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(191, 191, 191, 0.97);
+}
+
+.message-content {
+    flex: 0 1 auto; /* 避免拉伸导致一侧留白过大 */
+    max-width: 80%;
+}
+
+.user-message .message-content {
+    background: #6B76FF;
+    border-radius: 10px 10px 10px 10px;
+    padding: 12px 16px;
+}
+
+/* 机器人消息：白底灰框 */
+.message.bot-message .message-content {
+    background: #FFFFFF;
+    border: 1px solid #D9D9D9;
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+
+.message-header {
+    color: #1B2821;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.message-text {
+    color: #1B2821;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 28px;
+}
+
+.user-message .message-text {
+    color: white;
+}
+
+.quick-actions {
+    padding: 15px 20px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.quick-btn {
+    height: 26px;
+    background: #909090;
+    border-radius: 13px;
+    border: none;
+    color: white;
+    font-size: 17px;
+    font-weight: 500;
+    padding: 0 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.quick-btn:hover {
+    background: #6B76FF;
+}
+
+.chat-input-container {
+    padding: 15px 20px;
+}
+
+.chat-input-wrapper {
+    height: 44px;
+    background: white;
+    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.15);
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+}
+
+.chat-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+}
+
+.chat-input::placeholder {
+    color: #D9D9D9;
+    font-size: 16px;
+}
+
+#generateImage {
+    background: #6B76FF;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s;
+    font-size: 18px;
+}
+
+#generateImage:hover {
+    background: #6B76FF;
+}
+
+.send-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.send-btn:hover {
+    opacity: 0.85;
+}
+
+.send-icon {
+    width: 30px;
+    height: 30px;
+    display: block;
+}
+
+/* 响应式设计 */
+@media (max-width: 1400px) {
+    .main-content {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .steps-panel,
+    .input-panel,
+    .chat-panel {
+        width: 100%;
+        height: 600px; /* 窄屏下固定高度 */
+    }
+}
+
+/* 动画效果 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message {
+    animation: fadeIn 0.3s ease;
+}
+
+.step-item.active {
+    animation: fadeIn 0.3s ease;
+}
+
+/* 禁用步骤交互：使顶部进度步骤和左侧步骤列表不可点击 */
+.progress-step,
+.steps-list .step-item {
+  pointer-events: none;
+  cursor: default;
+}
